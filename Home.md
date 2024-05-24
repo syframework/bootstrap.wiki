@@ -135,6 +135,6 @@ document.getElementById('my-contact-form').addEventListener('submitted.syform', 
 	if (!data.ok) return;
 
 	// Do something if it is a success
-	console.log(data.message, data.foo); // You can retrieve custom data
+	console.log(data.message, data.foo); // You can retrieve custom data returned from submitAction()
 });
 ```
