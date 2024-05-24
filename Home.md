@@ -53,6 +53,9 @@ class MyContactForm extends \Sy\Bootstrap\Component\Form {
 	 * Form inputs must be added in this method
 	 */
 	public function init() {
+		// Set form attributes
+		$this->setAttribute('id', 'my-contact-form');
+
 		// Add email input
 		$this->addEmail([
 			'name'        => 'email',
@@ -77,4 +80,61 @@ class MyContactForm extends \Sy\Bootstrap\Component\Form {
 		// Add submit button
 		$this->addButton('Send');
 	}
+```
+
+3. When the form is submitted, the method `submitAction()` is called and must return a json response at the end
+
+```php
+	/**
+	 * Form submit action must be implemented in this method
+	 *
+	 * @return string
+	 */
+	public function submitAction() {
+		try {
+			// Validate & retrieve submitted data
+			$this->validatePost();
+			$from = $this->post('email');
+			$message = $this->post('message');
+
+			// Perform some actions with the data
+			mail($this->email, "Message from $from", $message);
+
+			// Return a success message in json format
+			return $this->jsonSuccess('Message sent successfully');
+		} catch (\Sy\Component\Html\Form\Exception $e) {
+			// If submitted data is not valid, return an error message
+			return $this->jsonError('Please fill the form correctly');
+		}
+	}
+```
+
+4. Your custom form component is now ready to use, you can add it on your page or another component
+
+```php
+$this->setVar('CONTACT_FORM', new MyContactForm('caffeinated@example.com');
+```
+
+5. Customize the client side actions after the form submit
+
+The form submission is handled in javascript.
+
+By default the success/error message returned by the `submitAction()` method will be shown in a bootstrap alert component.
+
+You can customize actions on the client side after the form submission by adding a javascript listener on a custom event `submitted.syform`
+
+```javascript
+	document.getElementById('my-contact-form').addEventListener('submitted.syform', e => {
+		// You can replace entirely the default behavior by calling:
+		e.preventDefault(); // Omit this if you want to keep the default behavior and add other behavior
+
+		// Retrieve response data
+		const data = e.detail;
+
+		// Do nothing if it is an error
+		if (!data.ok) return;
+
+		// Do something if it is a success
+		alert(data.message);
+	});
 ```
