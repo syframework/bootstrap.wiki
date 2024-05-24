@@ -125,8 +125,8 @@ You can customize actions on the client side after the form submission by adding
 
 ```javascript
 document.getElementById('my-contact-form').addEventListener('submitted.syform', e => {
-	// You can replace entirely the default behavior by calling:
-	e.preventDefault(); // Omit this if you want to keep the default behavior and add other behavior
+	// You can replace entirely the default behavior by calling preventDefault()
+	e.preventDefault(); // Omit this if you want to keep the default behavior and just add other behavior
 
 	// Retrieve response data
 	const data = e.detail;
