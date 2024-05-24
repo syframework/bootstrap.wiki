@@ -124,17 +124,17 @@ By default the success/error message returned by the `submitAction()` method wil
 You can customize actions on the client side after the form submission by adding a javascript listener on a custom event `submitted.syform`
 
 ```javascript
-	document.getElementById('my-contact-form').addEventListener('submitted.syform', e => {
-		// You can replace entirely the default behavior by calling:
-		e.preventDefault(); // Omit this if you want to keep the default behavior and add other behavior
+document.getElementById('my-contact-form').addEventListener('submitted.syform', e => {
+	// You can replace entirely the default behavior by calling:
+	e.preventDefault(); // Omit this if you want to keep the default behavior and add other behavior
 
-		// Retrieve response data
-		const data = e.detail;
+	// Retrieve response data
+	const data = e.detail;
 
-		// Do nothing if it is an error
-		if (!data.ok) return;
+	// Do nothing if it is an error
+	if (!data.ok) return;
 
-		// Do something if it is a success
-		alert(data.message);
-	});
+	// Do something if it is a success
+	alert(data.message);
+});
 ```
