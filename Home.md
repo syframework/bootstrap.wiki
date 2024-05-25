@@ -165,3 +165,23 @@ The response is a single JSON object containing the submit action information.
   "foo": "This is a custom field"
 }
 ```
+
+### Helper methods for returning JSON response
+
+#### jsonSuccess
+
+```php
+jsonSuccess(string $message, array $data = []): string
+```
+
+- message: The status message.
+- data: Associative array containing all the other JSON response fields.
+
+#### jsonError
+
+```php
+jsonError(string $message, array $data = []): string
+```
+
+- message: The status message.
+- data: Associative array containing all the other JSON response fields. 
