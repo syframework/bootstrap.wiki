@@ -138,3 +138,30 @@ document.getElementById('my-contact-form').addEventListener('submitted.syform', 
 	console.log(data.message, data.foo); // You can retrieve custom data returned from submitAction()
 });
 ```
+
+## Submit action response
+
+The method `submitAction()` must return at the end a string in JSON format with informations that can be handle on the client side.
+
+### Structure Overview
+
+The response is a single JSON object containing the submit action information.
+
+### Field Descriptions
+
+- `ok` (boolean): Indicates whether the submit action succeed or not.
+- `message` (string): The status message.
+- `color` (string, optional): The alert message color style: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'. Default value is 'success'.
+- `timeout` (number): The number of milliseconds where the alert message is shown. Default value is 3500.
+- `redirection` (string, optional): The url where it must be redirected to.
+- **Custom fields**: Custom fields can be added at the same level as other keys or within nested object, depending on the context. Just ensure they do not conflict with standard field names above.
+
+### Example Response
+
+```json
+{
+  "ok": true,
+  "message": "Message sent successfully",
+  "foo": "This is a custom field"
+}
+```
