@@ -154,7 +154,7 @@ The response is a single JSON object containing the submit action information.
 - `color` (string, optional): The alert message color style: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'. Default value is 'success'.
 - `timeout` (number): The number of milliseconds where the alert message is shown. Default value is 3500.
 - `redirection` (string, optional): The url where it must be redirected to.
-- **Custom fields**: Custom fields can be added at the same level as other keys or within nested object, depending on the context. Just ensure they do not conflict with standard field names above.
+- `custom` (object, optional): Custom fields can be added within this object.
 
 ### Example Response
 
@@ -162,7 +162,9 @@ The response is a single JSON object containing the submit action information.
 {
   "ok": true,
   "message": "Message sent successfully",
-  "foo": "This is a custom field"
+  "custom": {
+    "foo": "This is a custom field"
+  }
 }
 ```
 
@@ -183,12 +185,14 @@ jsonSuccess(string|array $data = [], array $options = [], array $custom = []): s
 #### jsonError
 
 ```php
-jsonError(string|array $data = []): string
+jsonError(string|array $data = [], array $options = [], array $custom = []): string
 ```
 
-`data` parameter can be:
-- string: The status message.
-- array: Associative array containing all the JSON response fields.
+- `data` parameter can be:
+    - string: The status message.
+    - array: Associative array containing all the JSON response fields.
+- `options` Optional fields: 'redirection', 'color' etc.
+- `custom` Custom fields.
 
 
 
