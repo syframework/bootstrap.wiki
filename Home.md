@@ -185,3 +185,47 @@ jsonError(string $message, array $data = []): string
 
 - message: The status message.
 - data: Associative array containing all the other JSON response fields. 
+
+
+# CRUD Form
+
+## Delete Form
+
+The component `Sy\Bootstrap\Component\Form\Crud\Delete` helps you to create a delete button that will use a CRUD service to delete an entry in the database.
+
+Example:
+
+```php
+$delete = new \Sy\Bootstrap\Component\Form\Crud\Delete(
+	service: 'user',
+	id: ['id' => $id],
+	options: [
+		'button-label' => 'Delete',
+		'button-attributes' => ['class' => 'btn-foo'],
+		'button-options' => ['color' => 'primary', 'icon' => 'paper-plane'],
+		'confirm' => 'Do you want to delete it?',
+		'selector' => '#item-' . $id,
+		'redirection' => Url::build('page', 'foo'),
+	],
+	attributes: [
+		'class' => 'form-foo',
+		'data-attr' => 'some value',
+	]
+);
+```
+
+### Constructor parameters
+
+- `service` (string): The CRUD service name.
+- `id` (array): The row id on the database.
+- `options` (array, optional): Customization parameters. See details below.
+- `attributes` (array, optional): The form attributes.
+
+### Options description
+
+- `button-label` (string): The submit button label. Default is empty string.
+- `button-attributes` (array): The submit button attributes.
+- `button-options` (array): The submit button options.
+- `confirm` (string): The confirm message shown before the submit action.
+- `selector` (string): The element matching this selector will be remove from the DOM if the submit succeed.
+- `redirection` (string): Redirection URL if the submit succeed.
