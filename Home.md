@@ -148,7 +148,7 @@ The method `submitAction()` must return at the end a string in JSON format with 
 
 ### Structure Overview
 
-The response is a single JSON object containing the submit action information.
+The response is a single JSON containing the submit action information.
 
 ### Field Descriptions
 
@@ -215,7 +215,7 @@ jsonError(string|array $data = [], array $options = [], array $custom = []): str
 
 
 
-# CRUD Form
+# CRUD Forms
 
 ## Delete Form
 
