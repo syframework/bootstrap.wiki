@@ -101,7 +101,10 @@ class MyContactForm extends \Sy\Bootstrap\Component\Form {
 			mail($this->email, "Message from $from", $message);
 
 			// Return a success message in json format
-			return $this->jsonSuccess('Message sent successfully', custom: ['foo' => 'hello']); // You can return custom data using the optional `custom` parameter
+			return $this->jsonSuccess(
+				'Message sent successfully',
+				custom: ['foo' => 'This is a custom field'] // You can return custom data using the optional `custom` parameter
+			);
 		} catch (\Sy\Component\Html\Form\Exception $e) {
 			// If submitted data is not valid, return an error message
 			return $this->jsonError('Please fill the form correctly');
@@ -135,7 +138,7 @@ document.getElementById('my-contact-form').addEventListener('submitted.syform', 
 	if (!data.ok) return;
 
 	// Do something if it is a success
-	console.log(data.message, data.foo); // You can retrieve custom data returned from submitAction()
+	console.log(data.message, data.custom.foo); // You can retrieve custom data returned from submitAction()
 });
 ```
 
