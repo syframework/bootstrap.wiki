@@ -171,20 +171,22 @@ The response is a single JSON object containing the submit action information.
 #### jsonSuccess
 
 ```php
-jsonSuccess(string $message, array $data = []): string
+jsonSuccess(string|array $data = []): string
 ```
 
-- message: The status message.
-- data: Associative array containing all the other JSON response fields.
+`data` parameter can be:
+- string: The status message.
+- array: Associative array containing all the JSON response fields.
 
 #### jsonError
 
 ```php
-jsonError(string $message, array $data = []): string
+jsonError(string|array $data = []): string
 ```
 
-- message: The status message.
-- data: Associative array containing all the other JSON response fields. 
+`data` parameter can be:
+- string: The status message.
+- array: Associative array containing all the JSON response fields.
 
 
 
