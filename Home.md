@@ -153,7 +153,7 @@ The response is a single JSON object containing the submit action information.
 ### Field Descriptions
 
 - `ok` (boolean): Indicates whether the submit action succeed or not.
-- `message` (string): The status message.
+- `message` (string): The status message. If message not provided, no alert will be shown.
 - `color` (string, optional): The alert message color style: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'. Default value is 'success'.
 - `timeout` (number): The number of milliseconds where the alert message is shown. Default value is 3500.
 - `redirection` (string, optional): The url where it must be redirected to.
@@ -182,8 +182,24 @@ jsonSuccess(string|array $data = [], array $options = [], array $custom = []): s
 - `data` parameter can be:
     - string: The status message.
     - array: Associative array containing all the JSON response fields.
-- `options` Optional fields: 'redirection', 'color' etc.
-- `custom` Custom fields.
+- `options` Associative array for optional fields: 'redirection', 'color' etc.
+- `custom` Associative array for custom fields.
+
+Example:
+
+```php
+return $this->jsonSuccess(); 
+
+return $this->jsonSuccess('My message');
+
+return $this->jsonSuccess('My message', ['color' => 'secondary'], ['foo' => 'Hello world']);
+
+return $this->jsonSuccess([
+	'message' => 'My message',
+	'color'   => 'secondary',
+	'custom'  => ['foo' => 'Hello world'],
+]);
+```
 
 #### jsonError
 
@@ -194,8 +210,8 @@ jsonError(string|array $data = [], array $options = [], array $custom = []): str
 - `data` parameter can be:
     - string: The status message.
     - array: Associative array containing all the JSON response fields.
-- `options` Optional fields: 'redirection', 'color' etc.
-- `custom` Custom fields.
+- `options` Associative array for optional fields: 'redirection', 'color' etc.
+- `custom` Association array for custom fields.
 
 
 
