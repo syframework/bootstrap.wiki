@@ -171,12 +171,14 @@ The response is a single JSON object containing the submit action information.
 #### jsonSuccess
 
 ```php
-jsonSuccess(string|array $data = []): string
+jsonSuccess(string|array $data = [], array $options = [], array $custom = []): string
 ```
 
-`data` parameter can be:
-- string: The status message.
-- array: Associative array containing all the JSON response fields.
+- `data` parameter can be:
+    - string: The status message.
+    - array: Associative array containing all the JSON response fields.
+- `options` Optional fields: 'redirection', 'color' etc.
+- `custom` Custom fields.
 
 #### jsonError
 
