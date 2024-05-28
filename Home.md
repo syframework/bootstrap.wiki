@@ -155,7 +155,7 @@ The response is a single JSON containing the submit action information.
 - `ok` (boolean): Indicates whether the submit action succeed or not.
 - `message` (string, optional): The status message. If message not provided, no alert will be shown.
 - `color` (string, optional): The alert message color style: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'. Default value is 'success'.
-- `autohide` (boolean, optional): Set false if you want that the user manually dismiss the message. Default value is true.
+- `autohide` (boolean, optional): Default value is true, the message will automatically disappear after a certain period of time depending on the message length. Set false if you want that the user manually dismiss the message. 
 - `redirection` (string, optional): The url where it must be redirected to.
 - `custom` (object, optional): Custom fields can be added within this object.
 
