@@ -181,19 +181,23 @@ jsonSuccess(string|array $data = [], array $options = [], array $custom = []): s
 
 - `data` parameter can be:
     - string: The status message.
-    - array: Associative array containing all the JSON response fields.
+    - array: Associative array containing the JSON response fields.
 - `options` Associative array for optional fields: 'redirection', 'color' etc.
 - `custom` Associative array for custom fields.
 
 Example:
 
 ```php
+// No alert message
 return $this->jsonSuccess(); 
 
+// With an alert message
 return $this->jsonSuccess('My message');
 
+// With options and custom data
 return $this->jsonSuccess('My message', ['color' => 'secondary'], ['foo' => 'Hello world']);
 
+// Set all data directly in the first parameter
 return $this->jsonSuccess([
 	'message' => 'My message',
 	'color'   => 'secondary',
@@ -209,7 +213,7 @@ jsonError(string|array $data = [], array $options = [], array $custom = []): str
 
 - `data` parameter can be:
     - string: The status message.
-    - array: Associative array containing all the JSON response fields.
+    - array: Associative array containing the JSON response fields.
 - `options` Associative array for optional fields: 'redirection', 'color' etc.
 - `custom` Association array for custom fields.
 
