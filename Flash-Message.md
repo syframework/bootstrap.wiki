@@ -36,3 +36,53 @@ This component embeds a javascript function that can be called to show a new mes
 ```javascript
 flash({ title: 'Success!', body: 'Your operation was completed.' }, 'info', false);
 ```
+
+
+***
+
+
+# How to show a flash message after a redirection
+
+Sometimes you may have to show a flash message right after a redirection. You have 2 ways to achieve this.
+
+## 1. Javascript
+
+Set a JSON on session storage called `flash-message` before performing a redirection in javascript. The JSON structure must follow the flash function arguments structure.
+
+Example:
+```javascript
+// 1. Save message on session storage
+sessionStorage.setItem('flash-message', JSON.stringify({
+	"message": {
+		"title": "Success!",
+		"body": "Your operation was completed."
+	},
+	"color": "info",
+	"autohide": false
+}));
+
+// 2. Redirect to destination
+window.location.href = 'https://example.com/redirect';
+```
+
+## 2. PHP
+
+Set a message on server session before a php redirection. You can use the static helper function:
+
+```php
+\Sy\Bootstrap\Lib\FlashMessage::setMessage(string|array $message, string $color = 'succes', boolean $autohide = true): void
+```
+
+Example:
+```php
+// 1. Save message on session
+\Sy\Bootstrap\Lib\FlashMessage::setMessage(
+	['title' => 'Success!', 'body' => 'Your operation was completed.'],
+	color: 'info',
+	autohide: false
+);
+
+// 2. Redirect to destination
+$this->redirect('https://example.com/redirect');
+```
+
