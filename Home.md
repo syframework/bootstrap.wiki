@@ -153,7 +153,16 @@ The response is a single JSON containing the submit action information.
 ### Field Descriptions
 
 - `ok` (boolean): Indicates whether the submit action succeed or not.
-- `message` (string, optional): The status message. If message not provided, no alert will be shown.
+- `message` (string|object, optional): The status message. If message not provided, no alert will be shown.
+  - If it's a string, it represents the message you want to display.
+  - If it's a JSON object, it should have the following structure:
+    ```json
+    {
+      "title": "Your title here",
+      "body": "Your message body here"
+    }
+    ```
+  - The `title` and `body` are both strings that represent the header and the content of the message, respectively.
 - `color` (string, optional): The alert message color style: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'. Default value is 'success'.
 - `autohide` (boolean, optional): Default value is true, the message will automatically disappear after a certain period of time depending on the message length. Set false if you want that the user have to manually dismiss the message. 
 - `redirection` (string, optional): The url where it must be redirected to.
