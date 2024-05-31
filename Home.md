@@ -268,7 +268,7 @@ $delete = new \Sy\Bootstrap\Component\Form\Crud\Delete(
 - `button-attributes` (array): The submit button attributes.
 - `button-options` (array): The submit button options.
 - `confirm` (string): The confirm message shown before the submit action.
-- `flash-message` (array): The success flash message shown if the item is deleted successfully. Default value is 'Deleted successfully'.
+- `flash-message` (string|array): The success flash message shown if the item is deleted successfully. Default value is 'Deleted successfully'.
 - `selector` (string): The element matching this selector will be remove from the DOM if the submit succeed.
 - `redirection` (string): Redirection URL if the submit succeed.
 
