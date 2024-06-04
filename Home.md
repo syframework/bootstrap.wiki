@@ -212,6 +212,16 @@ return $this->jsonSuccess([
 	'color'   => 'secondary',
 	'custom'  => ['foo' => 'Hello world'],
 ]);
+
+// Message title & body
+return $this->jsonSuccess([
+	'message' => [
+		'title' => 'Success!',
+		'body'  => 'Please check your mailbox'
+	],
+	'color'   => 'secondary',
+	'custom'  => ['foo' => 'Hello world'],
+]);
 ```
 
 #### jsonError
