@@ -164,7 +164,8 @@ The response is a single JSON containing the submit action information.
     ```
   - The `title` and `body` are both strings that represent the header and the content of the message, respectively.
 - `color` (string, optional): The alert message color style: 'primary', 'secondary', 'success', 'danger', 'warning', 'info', 'light', 'dark'. Default value is 'success'.
-- `autohide` (boolean, optional): Default value is true, the message will automatically disappear after a certain period of time depending on the message length. Set false if you want that the user have to manually dismiss the message. 
+- `autohide` (boolean, optional): Default value is true, the message will automatically disappear after a certain period of time depending on the message length. Set false if you want that the user have to manually dismiss the message.
+- `reset`(boolean, optional): Reset the form if submit is successfull. Default is true. 
 - `redirection` (string, optional): The url where it must be redirected to.
 - `custom` (object, optional): Custom fields can be added within this object.
 
