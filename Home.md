@@ -142,6 +142,18 @@ document.getElementById('my-contact-form').addEventListener('submitted.syform', 
 });
 ```
 
+Here is another example where we add an event listener at the document body level. You have to do that when the form is added dynamically in the DOM.
+
+```javascript
+document.body.addEventListener('submitted.syform', e => {
+	// We have to ensure that it is the right form submission first
+	const form = e.target;
+	if (!form.matches('#my-contact-form')) return;
+
+	// Then we can do stuff here...
+});
+```
+
 ## Submit action response
 
 The method `submitAction()` must return at the end a string in JSON format with informations that can be handle on the client side.
