@@ -219,6 +219,9 @@ return $this->jsonSuccess('My message');
 // With options and custom data
 return $this->jsonSuccess('My message', ['color' => 'secondary'], ['foo' => 'Hello world']);
 
+// In PHP 8, we can use named arguments
+return $this->jsonSuccess('My message', custom: ['foo' => 'Hello world']);
+
 // Set all data directly in the first parameter
 return $this->jsonSuccess([
 	'message' => 'My message',
