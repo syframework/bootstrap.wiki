@@ -288,7 +288,7 @@ curl -i -X POST 'https://example.com/?p=api&a=ping' -d 'name=foo'
 
 # Pitfalls
 
-- `ok()`, `requestError()` and the other helpers do not stop the method: without `return`, the next statements still run.
+- `ok()`, `requestError()` and the other helpers do not stop the method: without `return`, the next statements still run and can overwrite the response.
 - Unknown methods fall back to `__call()` → 404, which hides typos in method names.
 - URLs are derived from class names: renaming an API class changes its public route.
 - Response shapes are not standardized (`{status, content}`, `{csrf}`, plain strings, HTML fragments); keep a single shape per endpoint.
