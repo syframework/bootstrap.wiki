@@ -311,3 +311,10 @@ You have to customize fields on `init()` method and the submit action on `submit
 You can extends the class `Sy\Bootstrap\Component\Form\Crud` to helps you to create a database item update form.
 
 You have to customize fields on `init()` method and the submit action on `submitAction()` method.
+
+
+***
+
+# API
+
+The HTTP API layer (`p=api` and `p=editor`) is documented on the [API](API) page: routing, endpoint creation, responses, security and built-in endpoints.
