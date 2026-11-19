@@ -318,3 +318,9 @@ You have to customize fields on `init()` method and the submit action on `submit
 # API
 
 The HTTP API layer (`p=api` and `p=editor`) is documented on the [API](API) page: routing, endpoint creation, responses, security and built-in endpoints.
+
+***
+
+# URL Converters
+
+Clean URL routing (`/a/hello-world`, `/u/123`, aliases, `/fr/page/foo/hello-world`) is documented on the [URL Converters](URL-Converters) page: request pipeline, `IConverter` contract, registration and ordering, built-in and plugin converters, `Url::build()`, known limitations and possible improvements.

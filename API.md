@@ -19,14 +19,17 @@ The URL is built from three request parameters:
 | `ACTION_TRIGGER` | `a` | Action name, converted to CamelCase |
 | `ACTION_PARAM` | `a_param` | Ordered parameters; the first one is the method |
 
-Two call styles are supported:
+Two call styles are supported. With URL rewriting enabled, `Url::build()` produces the path form; the query form is the fallback when rewriting is disabled or when no converter matches. Both forms are equivalent after `Url::analyse()`; see the [URL Converters](URL-Converters) page for details.
 
 ## 1. HTTP verb
 
 ```php
 Url::build('api', 'page', ['id' => $name, 'lang' => $lang]);
-// ?p=api&a=page&id=...&lang=...
+// /fr/api/page?id=...
+// fallback: ?p=api&a=page&id=...&lang=...
 ```
+
+`ControllerActionConverter` consumes the `lang` parameter as a path prefix, so it is not kept as a query parameter in the rewritten form.
 
 The sub-controller is called according to the HTTP method: `getAction()` for `GET`, `postAction()` for `POST`, `deleteAction()` for `DELETE`, and so on.
 
@@ -34,14 +37,16 @@ The sub-controller is called according to the HTTP method: `getAction()` for `GE
 
 ```php
 Url::build('api', ['content', 'valid']);
-// ?p=api&a=content&a_param[0]=valid
+// /api/content/valid
+// fallback: ?p=api&a=content&a_param[0]=valid
 ```
 
 This calls `validAction()` on the `Content` class. Remaining `a_param` values are available in `$this->param` (protected, so only inside the class):
 
 ```php
 Url::build('api', ['ping', 'detail', '42']);
-// ?p=api&a=ping&a_param[0]=detail&a_param[1]=42
+// /api/ping/detail/42
+// fallback: ?p=api&a=ping&a_param[0]=detail&a_param[1]=42
 // => Ping::detailAction(), $this->param === ['42']
 ```
 
@@ -250,7 +255,8 @@ The `CkFile` trait provides the CKEditor integration:
 
 ```php
 Url::build('editor', 'content/browse', ['id' => $id, 'type' => 'image']);
-// p=editor&a=content&a_param[0]=browse
+// /editor/content/browse?id=...&type=image
+// fallback: ?p=editor&a=content&a_param[0]=browse&id=...&type=image
 ```
 
 This loads `Sy\Bootstrap\Application\Editor\Content` and calls `browseAction()`. The same class exposes `uploadAction()`. Plugins provide their own classes (`Editor\Article` for `bootstrap-article`, `Editor\Content` for `bootstrap-cms`), each with its own permission check.
